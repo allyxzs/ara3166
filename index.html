@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3166 · Sleep Diary with Weekly Averages</title>
+<meta name="description" content="Log bedtime and wake-up; see your weekly average.">
+<style>:root{--bg:#0d2417;--a1:#4ade80;--a2:#fbbf24;--ink:#f0fdf4;--paper:#173a26}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="dashboard">
+<header>
+<div class="icon" aria-hidden="true">😴 🌿</div>
+<p class="kicker">ARA 3166 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3166"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3166", "num": 3166, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Sleep Diary with Weekly Averages", "pt": "Diário de Sono com Médias Semanais", "es": "Diario de Sueño con Promedios Semanales"}, "tagline": {"en": "Log bedtime and wake-up; see your weekly average.", "pt": "Registre hora de dormir e acordar; veja sua média semanal.", "es": "Registra hora de dormir y despertar; mira tu promedio semanal."}, "group": {"en": "Habits & Health", "pt": "Hábitos e saúde", "es": "Hábitos y salud"}, "tips": {"en": ["Small daily records beat perfect plans.", "Look at weekly averages, not single days.", "Gentle reminders work better than guilt."], "pt": ["Registros diários pequenos vencem planos perfeitos.", "Olhe as médias semanais, não dias isolados.", "Lembretes suaves funcionam melhor que culpa."], "es": ["Los registros diarios pequeños vencen a los planes perfectos.", "Mira los promedios semanales, no días aislados.", "Los recordatorios suaves funcionan mejor que la culpa."]}, "toolTitle": {"en": "Sleep diary with weekly averages", "pt": "Diário de sono com médias semanais", "es": "Diario de sueño con promedios semanales"}, "toolDesc": {"en": "Log bedtime, wake time and quality, with duration and weekly averages.", "pt": "Registre hora de dormir, acordar e qualidade, com duração e médias semanais.", "es": "Registra hora de dormir, despertar y calidad, con duración y promedios semanales."}, "toolJs": "\nconst STR={\nen:{date:\"Date\",bed:\"Bedtime\",wake:\"Wake time\",quality:\"Quality (1-5)\",add:\"Add entry\",del:\"Delete\",clear:\"Clear all\",empty:\"No entries yet.\",last:\"Last 14 days\",avgDur:\"Average duration (last 7 entries)\",avgQ:\"Average quality\",duration:\"duration\",need:\"Fill in date, bedtime and wake time.\",h:\"h\",min:\"min\"},\npt:{date:\"Data\",bed:\"Hora de dormir\",wake:\"Hora de acordar\",quality:\"Qualidade (1-5)\",add:\"Adicionar registro\",del:\"Excluir\",clear:\"Limpar tudo\",empty:\"Nenhum registro ainda.\",last:\"Últimos 14 dias\",avgDur:\"Duração média (últimos 7 registros)\",avgQ:\"Qualidade média\",duration:\"duração\",need:\"Preencha data, hora de dormir e de acordar.\",h:\"h\",min:\"min\"},\nes:{date:\"Fecha\",bed:\"Hora de dormir\",wake:\"Hora de despertar\",quality:\"Calidad (1-5)\",add:\"Añadir registro\",del:\"Eliminar\",clear:\"Borrar todo\",empty:\"Aún no hay registros.\",last:\"Últimos 14 días\",avgDur:\"Duración media (últimos 7 registros)\",avgQ:\"Calidad media\",duration:\"duración\",need:\"Completa fecha, hora de dormir y de despertar.\",h:\"h\",min:\"min\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nlet entries=[];try{entries=JSON.parse(localStorage.getItem(NS+\"entries\")||\"[]\")}catch(e){entries=[]}\nconst today=new Date().toISOString().slice(0,10);\nel.innerHTML=`<div class=\"grid2\">\n<label>${s.date}<input type=\"date\" id=\"d\" value=\"${today}\"><\/label>\n<label>${s.quality}<select id=\"q\">${[1,2,3,4,5].map(n=>`<option value=\"${n}\"${n===3?\" selected\":\"\"}>${n} ${\"★\".repeat(n)}<\/option>`).join(\"\")}<\/select><\/label>\n<label>${s.bed}<input type=\"time\" id=\"bed\" value=\"23:00\"><\/label>\n<label>${s.wake}<input type=\"time\" id=\"wake\" value=\"07:00\"><\/label><\/div>\n<div class=\"row\"><button type=\"button\" id=\"add\">${s.add}<\/button><span id=\"msg\" role=\"status\"><\/span>\n<button type=\"button\" class=\"ghost\" id=\"clear\">${s.clear}<\/button><\/div>\n<div class=\"row\"><span class=\"chip\" id=\"avgDur\"><\/span><span class=\"chip\" id=\"avgQ\"><\/span><\/div>\n<h3>${s.last}<\/h3><ul class=\"clean\" id=\"list\"><\/ul>`;\nconst $=id=>el.querySelector(\"#\"+id);\nfunction save(){localStorage.setItem(NS+\"entries\",JSON.stringify(entries))}\nfunction durationMin(e){\n const [bh,bm]=e.bed.split(\":\").map(Number),[wh,wm]=e.wake.split(\":\").map(Number);\n let mins=(wh*60+wm)-(bh*60+bm);if(mins<=0)mins+=1440;return mins;\n}\nfunction fmt(mins){return Math.floor(mins/60)+s.h+\" \"+String(Math.round(mins%60)).padStart(2,\"0\")+s.min}\nfunction render(){\n const sorted=entries.slice().sort((a,b)=>a.date<b.date?1:-1);\n const last7=sorted.slice(0,7);\n $(\"avgDur\").textContent=s.avgDur+\": \"+(last7.length?fmt(last7.reduce((a,e)=>a+durationMin(e),0)/last7.length):\"—\");\n $(\"avgQ\").textContent=s.avgQ+\": \"+(last7.length?(last7.reduce((a,e)=>a+e.quality,0)/last7.length).toFixed(1)+\" / 5\":\"—\");\n const shown=sorted.slice(0,14);\n $(\"list\").innerHTML=shown.length?shown.map(e=>`<li class=\"card\"><strong class=\"mono\">${esc(e.date)}<\/strong>\n  <span class=\"chip\">${esc(e.bed)} → ${esc(e.wake)}<\/span>\n  <span class=\"chip\">${s.duration}: ${fmt(durationMin(e))}<\/span>\n  <span class=\"chip\">${\"★\".repeat(e.quality)}${\"☆\".repeat(5-e.quality)}<\/span>\n  <button type=\"button\" class=\"ghost\" data-del=\"${e.id}\">${s.del}<\/button><\/li>`).join(\"\")\n  :`<li>${s.empty}<\/li>`;\n el.querySelectorAll(\"[data-del]\").forEach(b=>b.onclick=()=>{entries=entries.filter(e=>String(e.id)!==b.dataset.del);save();render()});\n}\n$(\"add\").onclick=()=>{\n const date=$(\"d\").value,bed=$(\"bed\").value,wake=$(\"wake\").value;\n if(!date||!bed||!wake){$(\"msg\").textContent=s.need;$(\"msg\").className=\"warn\";return}\n $(\"msg\").textContent=\"\";\n entries=entries.filter(e=>e.date!==date);\n entries.push({id:Date.now(),date,bed,wake,quality:+$(\"q\").value});\n save();render();\n};\n$(\"clear\").onclick=()=>{entries=[];save();render()};\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
